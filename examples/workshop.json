@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "Community design workshop rotations",
+  "seed": "workshop-july",
+  "rounds": 3,
+  "participants": [
+    { "id": "ava", "name": "Ava", "attributes": { "company": "Orchid", "experience": 8 } },
+    { "id": "bram", "name": "Bram", "attributes": { "company": "Orchid", "experience": 3 } },
+    { "id": "chen", "name": "Chen", "attributes": { "company": "Kite", "experience": 7 } },
+    { "id": "dara", "name": "Dara", "attributes": { "company": "Kite", "experience": 4 } },
+    { "id": "eli", "name": "Eli", "attributes": { "company": "Moss", "experience": 9 } },
+    { "id": "fatima", "name": "Fatima", "attributes": { "company": "Moss", "experience": 2 } },
+    { "id": "gus", "name": "Gus", "attributes": { "company": "Solo", "experience": 6 } },
+    { "id": "helen", "name": "Helen", "attributes": { "company": "Solo", "experience": 5 } },
+    { "id": "indra", "name": "Indra", "attributes": { "company": "Pine", "experience": 8 } },
+    { "id": "juno", "name": "Juno", "attributes": { "company": "Pine", "experience": 1 } },
+    { "id": "ken", "name": "Ken", "attributes": { "company": "Wave", "experience": 6 } },
+    { "id": "luz", "name": "Luz", "attributes": { "company": "Wave", "experience": 4 } }
+  ],
+  "groups": [
+    { "id": "prototype", "name": "Prototype table", "capacity": 4 },
+    { "id": "research", "name": "Research table", "capacity": 4 },
+    { "id": "story", "name": "Story table", "capacity": 4 }
+  ],
+  "constraints": [
+    { "id": "separate-orchid", "type": "prefer-apart", "members": ["ava", "bram"], "weight": 3 },
+    { "id": "separate-kite", "type": "prefer-apart", "members": ["chen", "dara"], "weight": 3 },
+    { "id": "separate-moss", "type": "prefer-apart", "members": ["eli", "fatima"], "weight": 3 },
+    { "id": "spread-companies", "type": "spread", "attribute": "company", "weight": 6 },
+    { "id": "balance-experience", "type": "balance", "attribute": "experience", "weight": 4 },
+    { "id": "facilitator-start", "type": "prefer-group", "member": "ava", "groups": ["prototype"], "weight": 1 }
+  ],
+  "history": [
+    {
+      "id": "orientation",
+      "groups": [
+        ["ava", "chen", "eli", "gus"],
+        ["bram", "dara", "fatima", "helen"],
+        ["indra", "juno", "ken", "luz"]
+      ]
+    }
+  ],
+  "options": {
+    "iterations": 22000,
+    "maxSearchNodes": 300000,
+    "repeatWeight": 7
+  }
+}

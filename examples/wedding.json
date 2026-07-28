@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "Juniper wedding tables",
+  "seed": "juniper-evening",
+  "participants": [
+    { "id": "amy", "name": "Amy", "attributes": { "side": "north", "energy": 8, "child": false } },
+    { "id": "bo", "name": "Bo", "attributes": { "side": "north", "energy": 6, "child": false } },
+    { "id": "cleo", "name": "Cleo", "attributes": { "side": "south", "energy": 9, "child": false } },
+    { "id": "dev", "name": "Dev", "attributes": { "side": "south", "energy": 7, "child": false } },
+    { "id": "elsa", "name": "Elsa", "attributes": { "side": "north", "energy": 4, "child": false } },
+    { "id": "finn", "name": "Finn", "attributes": { "side": "south", "energy": 5, "child": false } },
+    { "id": "gia", "name": "Gia", "attributes": { "side": "north", "energy": 10, "child": false } },
+    { "id": "hugo", "name": "Hugo", "attributes": { "side": "south", "energy": 3, "child": false } },
+    { "id": "iris", "name": "Iris", "attributes": { "side": "north", "energy": 2, "child": true } },
+    { "id": "jo", "name": "Jo", "attributes": { "side": "south", "energy": 2, "child": true } },
+    { "id": "kim", "name": "Kim", "attributes": { "side": "north", "energy": 5, "child": false } },
+    { "id": "lou", "name": "Lou", "attributes": { "side": "south", "energy": 6, "child": false } }
+  ],
+  "groups": [
+    { "id": "cedar", "name": "Cedar · accessible", "capacity": 4 },
+    { "id": "fern", "name": "Fern", "capacity": 4 },
+    { "id": "moss", "name": "Moss", "capacity": 4 }
+  ],
+  "constraints": [
+    { "id": "couple-amy-bo", "type": "together", "members": ["amy", "bo"] },
+    { "id": "couple-cleo-dev", "type": "together", "members": ["cleo", "dev"] },
+    { "id": "elsa-accessible", "type": "fixed", "member": "elsa", "group": "cedar" },
+    { "id": "old-history", "type": "apart", "members": ["gia", "hugo"] },
+    { "id": "quiet-space", "type": "apart", "members": ["iris", "jo"] },
+    { "id": "child-cap", "type": "attribute-limit", "attribute": "child", "equals": true, "max": 1 },
+    { "id": "mix-sides", "type": "spread", "attribute": "side", "weight": 4 },
+    { "id": "balance-energy", "type": "balance", "attribute": "energy", "weight": 2 },
+    { "id": "friends-near", "type": "prefer-together", "members": ["finn", "lou"], "weight": 1 }
+  ],
+  "options": {
+    "iterations": 16000,
+    "maxSearchNodes": 300000,
+    "repeatWeight": 5
+  }
+}

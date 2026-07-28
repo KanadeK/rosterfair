@@ -1,0 +1,40 @@
+name: Reusable constraint request
+description: Propose a constraint or report capability that serves multiple settings.
+title: "[Constraint] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: setting
+    attributes:
+      label: Real setting
+      description: Explain the assignment problem without private participant data.
+    validations:
+      required: true
+  - type: dropdown
+    id: strength
+    attributes:
+      label: Rule strength
+      options:
+        - Hard rule
+        - Weighted preference
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: feasible
+    attributes:
+      label: Smallest feasible example
+    validations:
+      required: true
+  - type: textarea
+    id: impossible
+    attributes:
+      label: Smallest impossible or violated example
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Expected score or conflict explanation
+    validations:
+      required: true

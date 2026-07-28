@@ -1,0 +1,8 @@
+node_modules/
+release/
+coverage/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+rosterfair-report.html

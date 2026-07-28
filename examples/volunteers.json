@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Neighborhood kitchen shifts",
+  "seed": "kitchen-saturday",
+  "participants": [
+    { "id": "alex", "name": "Alex", "attributes": { "first_timer": false, "pace": 8 } },
+    { "id": "bea", "name": "Bea", "attributes": { "first_timer": true, "pace": 4 } },
+    { "id": "cam", "name": "Cam", "attributes": { "first_timer": false, "pace": 7 } },
+    { "id": "dee", "name": "Dee", "attributes": { "first_timer": true, "pace": 3 } },
+    { "id": "ezra", "name": "Ezra", "attributes": { "first_timer": false, "pace": 9 } },
+    { "id": "flo", "name": "Flo", "attributes": { "first_timer": false, "pace": 5 } },
+    { "id": "gray", "name": "Gray", "attributes": { "first_timer": true, "pace": 4 } },
+    { "id": "hope", "name": "Hope", "attributes": { "first_timer": false, "pace": 6 } },
+    { "id": "ian", "name": "Ian", "attributes": { "first_timer": false, "pace": 7 } },
+    { "id": "jia", "name": "Jia", "attributes": { "first_timer": true, "pace": 5 } }
+  ],
+  "groups": [
+    { "id": "prep", "name": "Prep shift", "capacity": 3 },
+    { "id": "service", "name": "Service shift", "capacity": 3 },
+    { "id": "cleanup", "name": "Cleanup shift", "capacity": 4 }
+  ],
+  "constraints": [
+    { "id": "alex-leads-prep", "type": "fixed", "member": "alex", "group": "prep" },
+    { "id": "ezra-leads-service", "type": "fixed", "member": "ezra", "group": "service" },
+    { "id": "first-timer-cap", "type": "attribute-limit", "attribute": "first_timer", "equals": true, "max": 2 },
+    { "id": "balance-pace", "type": "balance", "attribute": "pace", "weight": 5 },
+    { "id": "bea-prefers-prep", "type": "prefer-group", "member": "bea", "groups": ["prep"], "weight": 1 },
+    { "id": "friends-can-work-apart", "type": "prefer-apart", "members": ["cam", "flo"], "weight": 1 }
+  ],
+  "options": {
+    "iterations": 12000,
+    "maxSearchNodes": 250000,
+    "repeatWeight": 5
+  }
+}

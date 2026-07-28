@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "Riverside classroom tables",
+  "seed": "riverside-spring",
+  "participants": [
+    { "id": "aisha", "name": "Aisha", "attributes": { "score": 88, "language": "bilingual", "needs_support": false } },
+    { "id": "ben", "name": "Ben", "attributes": { "score": 64, "language": "english", "needs_support": true } },
+    { "id": "carlos", "name": "Carlos", "attributes": { "score": 73, "language": "bilingual", "needs_support": false } },
+    { "id": "dina", "name": "Dina", "attributes": { "score": 91, "language": "english", "needs_support": false } },
+    { "id": "emi", "name": "Emi", "attributes": { "score": 69, "language": "multilingual", "needs_support": true } },
+    { "id": "farah", "name": "Farah", "attributes": { "score": 82, "language": "multilingual", "needs_support": false } },
+    { "id": "gabe", "name": "Gabe", "attributes": { "score": 58, "language": "english", "needs_support": true } },
+    { "id": "hana", "name": "Hana", "attributes": { "score": 77, "language": "bilingual", "needs_support": false } },
+    { "id": "ivan", "name": "Ivan", "attributes": { "score": 86, "language": "english", "needs_support": false } },
+    { "id": "jules", "name": "Jules", "attributes": { "score": 62, "language": "english", "needs_support": true } },
+    { "id": "kai", "name": "Kai", "attributes": { "score": 80, "language": "multilingual", "needs_support": false } },
+    { "id": "lina", "name": "Lina", "attributes": { "score": 71, "language": "bilingual", "needs_support": false } }
+  ],
+  "groups": [
+    { "id": "front-left", "name": "Front left", "capacity": 4 },
+    { "id": "front-right", "name": "Front right", "capacity": 4 },
+    { "id": "back-table", "name": "Back table", "capacity": 4 }
+  ],
+  "constraints": [
+    { "id": "kai-near-board", "type": "fixed", "member": "kai", "group": "front-left" },
+    { "id": "ben-near-front", "type": "allowed", "member": "ben", "groups": ["front-left", "front-right"] },
+    { "id": "separate-aisha-dina", "type": "apart", "members": ["aisha", "dina"] },
+    { "id": "separate-gabe-jules", "type": "apart", "members": ["gabe", "jules"] },
+    { "id": "support-cap", "type": "attribute-limit", "attribute": "needs_support", "equals": true, "max": 2 },
+    { "id": "balance-scores", "type": "balance", "attribute": "score", "weight": 5 },
+    { "id": "spread-languages", "type": "spread", "attribute": "language", "weight": 2 },
+    { "id": "peer-pair", "type": "prefer-together", "members": ["carlos", "emi"], "weight": 1.5 }
+  ],
+  "options": {
+    "iterations": 12000,
+    "maxSearchNodes": 250000,
+    "repeatWeight": 5
+  }
+}

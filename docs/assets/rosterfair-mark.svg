@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+  <title id="title">RosterFair</title>
+  <desc id="desc">Three balanced groups connected by a deterministic path.</desc>
+  <rect width="960" height="320" fill="#f3efe5"/>
+  <g fill="none" stroke="#20211f" stroke-width="4">
+    <path d="M142 155h180M638 155h180"/>
+    <path d="M322 155c54 0 54-82 108-82h100c54 0 54 82 108 82"/>
+    <path d="M322 155c54 0 54 82 108 82h100c54 0 54-82 108-82"/>
+  </g>
+  <g stroke="#20211f" stroke-width="4">
+    <circle cx="102" cy="111" r="30" fill="#d85b34"/>
+    <circle cx="102" cy="199" r="30" fill="#fffdf7"/>
+    <circle cx="858" cy="111" r="30" fill="#2b725e"/>
+    <circle cx="858" cy="199" r="30" fill="#fffdf7"/>
+    <rect x="421" y="43" width="118" height="60" fill="#fffdf7"/>
+    <rect x="421" y="207" width="118" height="60" fill="#fffdf7"/>
+  </g>
+  <text x="480" y="168" text-anchor="middle" fill="#20211f" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="44" font-weight="800">RF</text>
+  <text x="480" y="306" text-anchor="middle" fill="#696b65" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" letter-spacing="5">VERIFIED ASSIGNMENTS</text>
+</svg>

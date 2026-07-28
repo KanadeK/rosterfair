@@ -1,0 +1,55 @@
+{
+  "name": "rosterfair",
+  "version": "0.1.0",
+  "description": "Explainable, reproducible group and seating assignments from plain JSON.",
+  "type": "module",
+  "bin": {
+    "rosterfair": "bin/rosterfair.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "docs",
+    "examples",
+    "schema",
+    "src",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "check": "node scripts/check-source.js",
+    "test": "node --test --test-reporter=spec",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "smoke": "node scripts/smoke-examples.js",
+    "verify": "npm run check && npm test && npm run smoke",
+    "pack:release": "node scripts/package-release.js",
+    "release:check": "node scripts/release-check.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "assignment",
+    "constraint-solver",
+    "group-generator",
+    "seating-chart",
+    "fairness",
+    "local-first",
+    "education",
+    "events"
+  ],
+  "license": "MIT",
+  "author": "KanadeK",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KanadeK/rosterfair.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KanadeK/rosterfair/issues"
+  },
+  "homepage": "https://github.com/KanadeK/rosterfair#readme"
+}

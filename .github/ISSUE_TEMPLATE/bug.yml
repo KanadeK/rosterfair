@@ -1,0 +1,42 @@
+name: Bug report
+description: Report incorrect validation, solving, diagnostics, or output.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic names and attributes. Never attach a private roster.
+  - type: input
+    id: version
+    attributes:
+      label: RosterFair version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Node version and operating system
+      placeholder: Node 22.15.0, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Minimal synthetic scenario
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and full output
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true

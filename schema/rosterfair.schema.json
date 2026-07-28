@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/KanadeK/rosterfair/main/schema/rosterfair.schema.json",
+  "title": "RosterFair scenario",
+  "description": "A reproducible group-assignment scenario for RosterFair.",
+  "type": "object",
+  "required": ["participants", "groups"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "format": "uri-reference" },
+    "version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "seed": { "type": ["string", "number"] },
+    "rounds": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "participants": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/participant" }
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/group" }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/constraint" },
+      "default": []
+    },
+    "history": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/historyRound" },
+      "default": []
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "iterations": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "default": 12000
+        },
+        "maxSearchNodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000,
+          "default": 250000
+        },
+        "repeatWeight": {
+          "type": "number",
+          "minimum": 0,
+          "default": 5
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "scalar": {
+      "type": ["string", "number", "boolean"]
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/scalar" }
+    },
+    "participant": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "attributes": { "$ref": "#/$defs/attributes" }
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": ["id", "capacity"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "capacity": { "type": "integer", "minimum": 1 },
+        "attributes": { "$ref": "#/$defs/attributes" }
+      }
+    },
+    "baseConstraint": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "type": "string" },
+        "hard": { "type": "boolean" }
+      }
+    },
+    "memberSetConstraint": {
+      "allOf": [
+        { "$ref": "#/$defs/baseConstraint" },
+        {
+          "type": "object",
+          "required": ["members"],
+          "properties": {
+            "members": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/id" }
+            }
+          }
+        }
+      ]
+    },
+    "constraint": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/memberSetConstraint" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "type": { "enum": ["together", "apart"] },
+                "hard": { "const": true },
+                "members": {
+                  "type": "array",
+                  "minItems": 2,
+                  "uniqueItems": true,
+                  "items": { "$ref": "#/$defs/id" }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/memberSetConstraint" },
+            {
+              "type": "object",
+              "required": ["weight"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "type": { "enum": ["prefer-together", "prefer-apart"] },
+                "hard": { "const": false },
+                "members": {
+                  "type": "array",
+                  "minItems": 2,
+                  "uniqueItems": true,
+                  "items": { "$ref": "#/$defs/id" }
+                },
+                "weight": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "member", "group"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "type": { "const": "fixed" },
+            "hard": { "const": true },
+            "member": { "$ref": "#/$defs/id" },
+            "group": { "$ref": "#/$defs/id" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "member", "groups"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "type": { "const": "allowed" },
+            "hard": { "const": true },
+            "member": { "$ref": "#/$defs/id" },
+            "groups": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "member", "groups", "weight"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "type": { "const": "prefer-group" },
+            "hard": { "const": false },
+            "member": { "$ref": "#/$defs/id" },
+            "groups": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/id" }
+            },
+            "weight": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "attribute", "equals", "max"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "type": { "const": "attribute-limit" },
+            "hard": { "const": true },
+            "attribute": { "type": "string", "minLength": 1 },
+            "equals": { "$ref": "#/$defs/scalar" },
+            "max": { "type": "integer", "minimum": 0 },
+            "groups": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "attribute", "weight"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "type": { "enum": ["balance", "spread"] },
+            "hard": { "const": false },
+            "attribute": { "type": "string", "minLength": 1 },
+            "weight": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      ]
+    },
+    "historyRound": {
+      "type": "object",
+      "required": ["groups"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/id" }
+          }
+        }
+      }
+    }
+  }
+}

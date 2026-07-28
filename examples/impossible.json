@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Impossible together block",
+  "seed": "explain-me",
+  "participants": [
+    { "id": "a", "name": "A" },
+    { "id": "b", "name": "B" },
+    { "id": "c", "name": "C" },
+    { "id": "d", "name": "D" }
+  ],
+  "groups": [
+    { "id": "one", "name": "One", "capacity": 2 },
+    { "id": "two", "name": "Two", "capacity": 2 }
+  ],
+  "constraints": [
+    { "id": "too-large", "type": "together", "members": ["a", "b", "c"] }
+  ]
+}

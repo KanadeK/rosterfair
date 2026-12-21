@@ -7,7 +7,7 @@
 [![CI](https://github.com/KanadeK/rosterfair/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/rosterfair/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/KanadeK/rosterfair/actions/workflows/codeql.yml/badge.svg)](https://github.com/KanadeK/rosterfair/actions/workflows/codeql.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/rosterfair)](https://github.com/KanadeK/rosterfair/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-20211f.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Zero runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-2b725e.svg)](package.json)
 
 **JSON in. Fair, explainable groups out.**
